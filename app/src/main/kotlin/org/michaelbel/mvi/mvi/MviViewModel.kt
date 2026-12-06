@@ -11,14 +11,14 @@ abstract class MviViewModel<I: Intent, M: Model, E: Event>(
     initialState: M
 ): CoroutineViewModel() {
 
-    private val _stateFlow = MutableStateFlow(initialState)
-    val stateFlow: StateFlow<M> = _stateFlow
+    val stateFlow: StateFlow<M>
+        field = MutableStateFlow(initialState)
 
     private val _eventChannel = Channel<E>()
     val eventFlow: Flow<E> = _eventChannel.receiveAsFlow()
 
     protected fun reduce(reducer: (M) -> M) {
-        _stateFlow.update(reducer)
+        stateFlow.update(reducer)
     }
 
     protected suspend fun push(event: E) {
