@@ -19,7 +19,6 @@ abstract class CoroutineViewModel: ViewModel(), CoroutineScope {
 
     override fun onCleared() {
         coroutineContext.cancelChildren()
-        super.onCleared()
     }
 
     @CallSuper
